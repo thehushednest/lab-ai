@@ -2179,7 +2179,6 @@ GAME["zona"]=it=>{
   .sd-case p{font-size:15px;line-height:1.5;font-weight:600;margin-top:3px}
   .sd-act{width:100%;margin-top:12px;display:flex;flex-direction:column;align-items:center}
   .sd-verd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;width:100%}
-  @media(max-width:560px){.sd-verd{grid-template-columns:1fr}}
   .sd-vb{border:2px solid;border-radius:12px;padding:12px 8px;background:rgba(20,13,6,.9);cursor:pointer;text-align:center;transition:.15s;color:#f3e9d8}
   .sd-vb .e{font-size:22px}.sd-vb b{display:block;font-size:14px;font-weight:900;margin-top:2px}.sd-vb small{font-size:10px;opacity:.8}
   .sd-vb:hover{transform:translateY(-2px);background:rgba(40,27,13,.7)}
@@ -2210,6 +2209,10 @@ GAME["zona"]=it=>{
   .sd-bubble.up:after{top:-13px;bottom:auto;border-top:0;border-bottom:7px solid #f2d9a6}
   .sd-gavel{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);font-size:34px;opacity:0;z-index:4;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
   .sd-gavel.bang{animation:sdbang .55s}
+  .sd-gavel{pointer-events:none}
+  /* phone: everything in view, the page scrolls instead of a small box */
+  @media(max-width:680px){.sd-panel{max-height:none;overflow:visible}.sd-verd{gap:7px}.sd-vb{padding:11px 4px}.sd-vb b{font-size:13px}
+   .sd-bubble,.sd-bubble.up{position:relative;left:auto;bottom:auto;transform:none;margin:20px auto 30px;width:max-content;max-width:84%}}
   @keyframes sdbang{0%{opacity:0;transform:translateX(-50%) translateY(-22px) rotate(-32deg)}40%{opacity:1;transform:translateX(-50%) translateY(0) rotate(7deg)}100%{opacity:0;transform:translateX(-50%) translateY(0) rotate(0)}}
  `;document.head.appendChild(st)}
  const V={h:{ic:"dotg",l:"HIJAU",s:"Bebas dibantu AI"},k:{ic:"doty",l:"KUNING",s:"Boleh, sebutkan"},m:{ic:"dotr",l:"MERAH",s:"Jangan"}};
