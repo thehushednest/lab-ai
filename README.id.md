@@ -6,9 +6,9 @@
 
 ## Cara main
 
-**[Main langsung di browser](https://thehushednest.github.io/lab-ai/)**. Bisa di HP, dan tidak perlu memasang apa pun.
+**[Main langsung di browser](https://thehushednest.github.io/lab-ai/id/)**. Bisa di HP, dan tidak perlu memasang apa pun.
 
-Kalau mau menyimpannya, unduh `index.html` lalu buka. Internet hanya dipakai untuk memuat jenis huruf.
+Kalau mau menyimpannya, unduh `id/index.html` lalu buka. Tombol **EN** di atas untuk pindah ke bahasa Inggris. Internet hanya dipakai untuk memuat jenis huruf.
 
 ## Daftar game
 
@@ -25,6 +25,6 @@ Orang, sekolah, dan pesan di dalam game semuanya karangan. AI-nya hanya simulasi
 
 ## Mengubah isinya
 
-Semuanya ada di satu file, dengan HTML, CSS, dan JavaScript biasa. Daftar game ada di `ITEMS`, dan tiap game ada di `GAME["nama"]`. Ukurannya sekitar 8 MB karena gambarnya ada di dalam file itu.
+Tiap bahasa ada di satu file (`index.html` bahasa Inggris, `id/index.html` bahasa Indonesia), dengan HTML, CSS, dan JavaScript biasa. Daftar game ada di `ITEMS`, dan tiap game ada di `GAME["nama"]`. Ukurannya sekitar 8 MB karena gambarnya ada di dalam file itu. Kalau mengubah cara main sebuah game, ubah di kedua file.
 
 Menemukan bug atau punya ide game? Silakan buka issue.
