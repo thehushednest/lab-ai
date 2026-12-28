@@ -1,5 +1,10 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab AI</title>
+<meta property="og:title" content="Lab AI">
+<meta property="og:description" content="15 game kecil untuk belajar soal AI. Gratis, langsung main di browser.">
+<meta property="og:image" content="https://thehushednest.github.io/lab-ai/docs/lab-ai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%2318c48c'/%3E%3Cpath d='M14 5l2.5 6.500L23 14l-6.500 2.500L14 23l-2.500-6.500L5 14l6.500-2.500z' fill='%2304160f'/%3E%3C/svg%3E">
 <meta name="description" content="15 game kecil untuk belajar soal AI, berbahasa Indonesia.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -25,8 +30,6 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .nfnav button:hover{opacity:1}
 .nfnav button.on{opacity:1;font-weight:700}
 .nfnav button.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--g3);border-radius:2px}
-.nfx{margin-left:auto;width:38px;height:38px;border-radius:8px;background:rgba(255,255,255,.09);display:grid;place-items:center;font-size:16px;transition:.25s}
-.nfx:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
 /* ---------- BILLBOARD ---------- */
 .bb{position:relative;min-height:76vh;margin-top:-72px;display:block;padding:0;overflow:hidden}
 .bbart{position:absolute;inset:0;background:linear-gradient(115deg,#04160f 0%,#0a4a3a 38%,#12a074 76%,#2ee6a8 100%)}
@@ -55,13 +58,13 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .bbslides{position:absolute;inset:0;z-index:0}
 .bbslide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease}
 .bbslide.on{opacity:1;visibility:visible}
-.bbimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.05)}
+.bbimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:left center;transform:scale(1.05)}
 .bbslide.on .bbimg{animation:bbken 7.6s ease-out both}
 @keyframes bbken{from{transform:scale(1.05)}to{transform:scale(1.15)}}
 .bbscrim{position:absolute;inset:0;background:
  linear-gradient(90deg,rgba(6,14,11,.66) 0%,rgba(6,14,11,.18) 20%,rgba(6,14,11,0) 44%),
  linear-gradient(0deg,var(--bg) 4%,rgba(6,14,11,.8) 19%,rgba(6,14,11,.22) 40%,transparent 56%)}
-.bbin{position:absolute;left:52px;bottom:104px;z-index:3;max-width:520px;padding:0}
+.bbin{position:absolute;left:48px;bottom:34px;z-index:3;max-width:520px;padding:0}
 .bbslide.on .bbin>*{opacity:0;animation:bbup .7s cubic-bezier(.2,.8,.3,1) forwards}
 .bbslide.on .bbtag{animation-delay:.16s}
 .bbslide.on .bbdesc{animation-delay:.28s}
@@ -79,7 +82,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .bbarrow:hover{opacity:1;background:rgba(8,16,13,.72);transform:scale(1.08)}
 .bbarrow svg{width:22px;height:22px}
 .bbarrow.prev{left:14px}.bbarrow.next{right:14px}
-.bbnav{position:absolute;right:52px;bottom:114px;z-index:4;display:flex;gap:8px;align-items:center}
+.bbnav{position:absolute;right:48px;bottom:50px;z-index:4;display:flex;gap:8px;align-items:center}
 .bbdot{width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.3);border:0;padding:0;cursor:pointer;position:relative;overflow:hidden;transition:width .35s,background .35s}
 .bbdot:hover{background:rgba(255,255,255,.6)}
 .bbdot.on{width:36px;background:rgba(255,255,255,.22)}
@@ -87,52 +90,25 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .bbdot.on i{animation:bbfill 6.8s linear forwards}
 @keyframes bbfill{from{width:0}to{width:100%}}
 
-/* ---------- ROWS ---------- */
-.rows{position:relative;z-index:3;margin-top:-64px;padding-bottom:80px}
-.row{margin-bottom:40px}
-.rowh{display:flex;align-items:baseline;gap:12px;padding:0 48px 13px}
-.rowh h3{font-size:19px;font-weight:800;letter-spacing:-.4px}
-.rowh s{width:4px;height:17px;border-radius:2px;display:block}
-.rowh .cnt{font-size:11px;opacity:.4;font-weight:600;letter-spacing:.08em}
-.rowh .more{margin-left:auto;font-size:11.5px;opacity:0;color:var(--g3);font-weight:700;letter-spacing:.05em;transition:opacity .25s}
-.row:hover .rowh .more{opacity:.85}
-.strip{display:flex;align-items:flex-start;gap:11px;overflow-x:auto;overflow-y:visible;padding:36px 48px 20px;margin:-36px 0 -20px;scroll-behavior:smooth;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.nc{position:relative;flex:0 0 auto;width:262px;border-radius:8px;overflow:visible;text-align:left;
- transition:transform .34s cubic-bezier(.2,.8,.3,1);transform-origin:center}
-.nc:hover{z-index:20}
-.nc:hover .art{transform:scale(1.04)}
-.nc .art{transition:transform .34s cubic-bezier(.2,.8,.3,1)}
-.strip:hover .nc:not(:hover){opacity:.5}
-.nc .art{position:relative;height:147px;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.nc .art .cardart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
-.nc .art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,12,9,.9) 3%,transparent 56%)}
-.nc .art .glow{position:absolute;inset:0;background:radial-gradient(circle at 78% 20%,rgba(255,255,255,.22),transparent 55%);opacity:.6}
-.nc .art .mk{position:absolute;right:13px;top:12px;opacity:.52;transition:.4s;z-index:1}
-.nc:hover .art .mk{opacity:.92;transform:scale(1.08) rotate(-4deg)}
-.nc .lbl{position:absolute;left:14px;right:14px;bottom:12px;z-index:2}
-.nc .lbl b{display:block;font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.7)}
-.nc .lbl i{font-style:normal;font-size:9.5px;letter-spacing:.16em;opacity:.66;font-weight:800}
-.nc .rib{position:absolute;left:0;top:12px;background:var(--g3);color:#04160f;font-size:9px;font-weight:900;letter-spacing:.12em;padding:4px 9px 4px 12px;border-radius:0 99px 99px 0;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.nc .info{background:#111f1a;border-radius:0 0 8px 8px;padding:0 14px;margin-top:6px;max-height:0;overflow:hidden;opacity:0;box-shadow:0 20px 38px rgba(0,0,0,.55);transition:max-height .34s,opacity .28s,padding .34s,margin-top .34s}
-.nc:hover .info{max-height:200px;opacity:1;padding:13px 14px 15px;margin-top:0}
-.info .acts{display:flex;align-items:center;gap:8px}
-.ib{width:30px;height:30px;border-radius:50%;border:1.6px solid rgba(255,255,255,.42);display:grid;place-items:center;font-size:11px;transition:.2s}
-.ib svg{width:14px;height:14px}
-.ib.main{background:var(--txt);color:#0b1a15;border-color:var(--txt)}
-.ib:hover{border-color:#fff;transform:scale(1.1)}
-.info .st{margin-left:auto;font-size:12px;letter-spacing:1px;color:var(--gold)}
-.info p{font-size:11.6px;line-height:1.5;opacity:.66;margin-top:10px}
-.info .meta{display:flex;gap:8px;margin-top:10px;font-size:9.5px;letter-spacing:.12em;font-weight:800;opacity:.5}
-.rdy{color:var(--g3);opacity:1}
-.nc.tool{width:306px}
-.nc.tool .art{height:104px;background:#0f2620 !important;border:1px solid rgba(120,220,190,.22)}
-.nc.tool .art::after{background:linear-gradient(0deg,rgba(6,20,16,.92) 5%,transparent 62%)}
-.nc.tool .lbl i{color:#7fe3c4;opacity:.85}
-.nc.story{width:200px}
-.nc.story .art{height:296px;border:1px solid rgba(224,185,95,.32)}
-.nc.story .lbl i{color:var(--gold);opacity:.92}
-.nc.story:hover{transform:scale(1.11)}
+/* ---------- GAME GRID ---------- */
+.rows{position:relative;z-index:3;padding:30px 48px 0;scroll-margin-top:64px;min-height:60vh}
+.rowh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.rowh h3{font-size:21px;font-weight:800;letter-spacing:-.4px}
+.rowh .cnt{font-size:13px;opacity:.55;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 18px;align-items:start}
+.nc{display:block;text-align:left;border-radius:10px;min-width:0}
+.nc .art{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0f2620;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .25s,box-shadow .25s}
+.nc .cardart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nc:hover .art{transform:translateY(-3px);box-shadow:0 0 0 2px var(--g3),0 14px 30px rgba(0,0,0,.5)}
+.nc:focus-visible{outline:none}
+.nc:focus-visible .art{box-shadow:0 0 0 3px var(--g3)}
+.nc i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--g3);margin-top:12px}
+.nc b{display:block;font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.25;margin-top:3px}
+.nc p{font-size:13px;line-height:1.5;color:var(--dim);margin-top:5px}
+.foot{padding:56px 48px 40px;font-size:13px;color:var(--dim)}
+.foot a{color:var(--txt)}
+@media(min-width:681px) and (max-aspect-ratio:3/2){.bb{min-height:0;height:57vw}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ---------- MODAL ---------- */
 .play{position:fixed;inset:0;z-index:90;background:rgba(3,10,8,.82);backdrop-filter:blur(12px);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s}
 .play.on{opacity:1;pointer-events:auto}
@@ -421,7 +397,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .sbnote{font-size:12.5px;color:#3f4d47;line-height:1.55;background:#f2f7f5;border-radius:11px;padding:12px 14px;margin-top:12px}
 .sbnote b{color:var(--ink)}
 @media(max-width:900px){.sbwrap{grid-template-columns:1fr}}
-@media(max-width:900px){.bb{padding:0 22px;min-height:64vh}.bb h2{font-size:38px}.nfbar{padding:14px 22px;gap:16px}.rowh,.strip{padding-left:22px;padding-right:22px}.bins2,.labbtns{grid-template-columns:1fr;flex-direction:column}.scanwrap{grid-template-columns:1fr}.scanright{order:-1;flex-direction:row;justify-content:center;padding-top:30px}.robot{width:96px;margin-top:0}}
+@media(max-width:900px){.nfbar{padding:14px 22px;gap:16px}.bins2,.labbtns{grid-template-columns:1fr;flex-direction:column}.scanwrap{grid-template-columns:1fr}.scanright{order:-1;flex-direction:row;justify-content:center;padding-top:30px}.robot{width:96px;margin-top:0}}
 
 @media(max-width:680px){
  /* ---- top bar: scrollable tabs, pinned close ---- */
@@ -429,10 +405,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
  .nfnav{gap:15px;flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .nfnav::-webkit-scrollbar{display:none}
  .nfnav button{flex:0 0 auto}
- .nfx{position:absolute;right:12px;top:9px;margin:0;z-index:2}
- /* ---- hero: full 16:9 key-art banner (uncropped) + content stacked below ---- */
- .bb{min-height:0;height:calc(56.25vw + 206px);margin-top:0;padding:0}
- .rows{margin-top:0}
+  /* ---- hero: full 16:9 key-art banner (uncropped) + content stacked below ---- */
+ .bb{min-height:0;height:calc(56.25vw + 176px);margin-top:0;padding:0}
  .bbimg{object-fit:contain!important;object-position:center top}
  .bbslide.on .bbimg{animation:none!important;transform:none!important}
  .bbscrim{background:linear-gradient(0deg,var(--bg) 12%,rgba(6,14,11,.28) 34%,transparent 50%)}
@@ -444,15 +418,14 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
  .bbrow .pbtn{padding:11px 18px;font-size:13.5px}
  .bbarrow{display:none}
  .bbnav{top:auto;bottom:12px;right:16px;left:auto}
- /* ---- rows / horizontal strips ---- */
- .rowh{padding:0 16px 10px}
- .rowh .more{display:none}
- .strip{padding:22px 16px 14px;margin:-22px 0 -14px;gap:10px;scroll-snap-type:x proximity}
- .nc{width:80vw;max-width:300px;scroll-snap-align:start}
- .nc .info{display:none!important}
- .nc:hover{transform:none;z-index:auto}
- .nc:hover .art{transform:none}
- .strip:hover .nc:not(:hover){opacity:1}
+ /* ---- game grid ---- */
+ .rows{padding:22px 16px 0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .grid.odd .nc:first-child{grid-column:1/-1}
+ .nc p{display:none}
+ .nc b{font-size:14.5px}
+ .nc i{margin-top:9px}
+ .foot{padding:40px 16px 32px}
  /* ---- play overlay: full-screen on phone ---- */
  .play{padding:0}
  .sheet{width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0}
@@ -481,6 +454,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
  </nav>
  <div class="bb" id="bb"></div>
  <div class="rows" id="rows"></div>
+ <footer class="foot">Dibuat oleh The Hushed Nest. Gratis, dan <a href="https://github.com/thehushednest/lab-ai" target="_blank" rel="noopener">kodenya terbuka di GitHub</a>.</footer>
 </section>
 
 <div class="play" id="play"><div class="sheet" id="sheet">
@@ -621,7 +595,7 @@ const ITEMS=[
 {id:"bocor",c:"game",m:"PRIVASI",t:"Bocor!",k:"drop",g:A,ready:1,st:3,d:"Temukan data pribadi tersembunyi di tangkapan layar sebelum terlanjur dikirim."},
 {id:"masa-depan",c:"game",m:"MASA DEPAN",t:"Kartu Masa Depan 2035",k:"crystal",g:E,ready:1,st:3,d:"Skenario dunia dengan AI. Setiap pilihan punya konsekuensi bercabang."},
 {id:"karier",c:"game",m:"MASA DEPAN",t:"Karier Radar",k:"compass",g:B,ready:1,st:3,d:"Cocokkan minatmu dengan peran yang tumbuh, bergeser, atau menyusut karena AI."}];
-const ROWS=[{k:"game",t:"Permainan",c:"#2ee6a8",s:"Uji pemahamanmu sambil bermain"}];
+const TOPIC={"DASAR AI":"Dasar AI","ETIKA AI":"Etika AI","CEK FAKTA":"Cek Fakta","PROMPT":"Prompt","PRIVASI":"Privasi","MASA DEPAN":"Masa Depan"};
 const ACCENT={"DASAR AI":["#0a7d5f","#18c48c"],"ETIKA AI":["#0a7d63","#2ee6a8"],"CEK FAKTA":["#b6432a","#ff7a4d"],
  "PROMPT":["#0a6b52","#14b88a"],"PRIVASI":["#0a7d5f","#18c48c"],"MASA DEPAN":["#0b7d63","#86d63f"],
  "SEMUA":["#0a6b52","#2ee6a8"],"ALAT":["#0e5f4c","#22c58c"],"CERITA":["#7a5a12","#e0b95f"]};
@@ -633,11 +607,9 @@ function bb(){
  const slides=F.map((f,idx)=>`<div class="bbslide${idx===0?' on':''}" data-i="${idx}">
    <img class="bbimg" src="${(typeof HEROIMG!=="undefined"&&HEROIMG[f.id])||''}" alt="">
    <div class="bbscrim"></div>
-   <div class="bbin"><div class="bbtag"><s></s> PILIHAN UNGGULAN</div>
-    <p class="bbdesc">${f.d}</p>
+   <div class="bbin"><p class="bbdesc">${f.d}</p>
     <div class="bbsub">${f.m} · ${HSUB[f.id]||"PERMAINAN INTERAKTIF"}</div>
-    <div class="bbrow"><button class="pbtn" onclick="open_('${f.id}')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Main Sekarang</button>
-     <button class="pbtn alt" onclick="open_('${f.id}')">Selengkapnya</button></div></div></div>`).join("");
+    <div class="bbrow"><button class="pbtn" onclick="open_('${f.id}')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Main Sekarang</button></div></div></div>`).join("");
  const dots=F.map((_,idx)=>`<button class="bbdot${idx===0?' on':''}" onclick="__bb.go(${idx},1)" aria-label="Slide ${idx+1}"><i></i></button>`).join("");
  document.getElementById("bb").innerHTML=`<div class="bbslides">${slides}</div>
   <button class="bbarrow prev" onclick="__bb.go(__bb.i-1,1)" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -658,23 +630,15 @@ const __bb={i:0,n:1,t:null,
   this.i=k;
   sl[k].classList.add('on');if(dt[k])dt[k].classList.add('on');
   this.arm();}};
-function nav(){const it=[];
- document.getElementById("nfnav").innerHTML=it.map(([k,l])=>`<button class="${FIL==k?'on':''}" onclick="FIL='${k}';nav();rows()">${l}</button>`).join("")}
-function card(i){const cls=i.c=="tool"?" tool":i.c=="story"?" story":"";
- const rib=i.ready?`<span class="rib">SIAP MAIN</span>`:"";
- const stars=i.st?`<span class="st">${"★".repeat(i.st)}${"☆".repeat(3-i.st)}</span>`:"";
- const img=(typeof CARDIMG!=="undefined")?CARDIMG[i.id]:null;
- const artbg=img?`<img class="cardart" src="${img}" alt="" loading="lazy">`:mk(i.k,i.c=="story"?66:52,"#eafff7",1.9);
- return `<button class="nc${cls}" onclick="open_('${i.id}')">
-  <div class="art"${img?"":` style="background:${i.g}"`}>${img?"":'<div class="glow"></div>'}${artbg}${img?'<div class="glow"></div>':""}${rib}
-   <div class="lbl"><i>${i.m}</i><b>${i.t}</b></div></div>
-  <div class="info"><div class="acts"><span class="ib main"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="ib">+</span>${stars}</div>
-   <p>${i.d}</p><div class="meta"><span class="${i.ready?'rdy':''}">${i.ready?'SIAP MAIN':'SEGERA'}</span><span>${i.m}</span></div></div></button>`}
-function rows(){const R=FIL=="all"?ROWS:ROWS.filter(r=>r.k==FIL);
- document.getElementById("rows").innerHTML=R.map(r=>{const L=ITEMS.filter(i=>i.c==r.k);
-  return `<div class="row"><div class="rowh"><s style="background:${r.c}"></s><h3>${r.t}</h3>
-   <span class="cnt">${L.length} JUDUL</span><span class="more">${r.s}</span></div>
-   <div class="strip">${L.map(card).join("")}</div></div>`}).join("")}
+function nav(){
+ document.getElementById("nfnav").innerHTML=[["all","Semua"],...Object.entries(TOPIC)].map(([k,l])=>`<button class="${FIL==k?'on':''}" aria-pressed="${FIL==k}" onclick="pick_('${k}')">${l}</button>`).join("")}
+function pick_(k){FIL=k;nav();rows();document.getElementById("rows").scrollIntoView({behavior:"smooth"})}
+function card(i){return `<button class="nc" onclick="open_('${i.id}')">
+  <div class="art"><img class="cardart" src="${CARDIMG[i.id]}" alt=""></div>
+  <i>${TOPIC[i.m]}</i><b>${i.t}</b><p>${i.d}</p></button>`}
+function rows(){const L=ITEMS.filter(i=>FIL=="all"||i.m==FIL);
+ document.getElementById("rows").innerHTML=`<div class="rowh"><h3>${FIL=="all"?"Semua game":TOPIC[FIL]}</h3><span class="cnt">${L.length} game</span></div>
+  <div class="grid${L.length%2?" odd":""}">${L.map(card).join("")}</div>`}
 bb();nav();rows();
 document.getElementById("lab").addEventListener("scroll",e=>{
  document.getElementById("nfbar").classList.toggle("solid",e.target.scrollTop>40)});

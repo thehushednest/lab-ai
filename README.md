@@ -6,7 +6,9 @@
 
 ## Try it
 
-Download `index.html` and open it in a browser. There is nothing to install, and it works on phones too. It only goes online to load a font.
+**[Play it in your browser](https://thehushednest.github.io/lab-ai/)**. It works on phones too, and there is nothing to install.
+
+To keep a copy, download `index.html` and open it. It only goes online to load a font.
 
 ## The games
 

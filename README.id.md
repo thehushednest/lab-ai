@@ -6,7 +6,9 @@
 
 ## Cara main
 
-Unduh `index.html`, lalu buka di browser. Tidak perlu memasang apa pun, dan bisa dimainkan di HP. Internet hanya dipakai untuk memuat jenis huruf.
+**[Main langsung di browser](https://thehushednest.github.io/lab-ai/)**. Bisa di HP, dan tidak perlu memasang apa pun.
+
+Kalau mau menyimpannya, unduh `index.html` lalu buka. Internet hanya dipakai untuk memuat jenis huruf.
 
 ## Daftar game
 
