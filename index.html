@@ -2210,9 +2210,19 @@ GAME["zona"]=it=>{
   .sd-gavel{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);font-size:34px;opacity:0;z-index:4;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
   .sd-gavel.bang{animation:sdbang .55s}
   .sd-gavel{pointer-events:none}
-  /* phone: everything in view, the page scrolls instead of a small box */
-  @media(max-width:680px){.sd-panel{max-height:none;overflow:visible}.sd-verd{gap:7px}.sd-vb{padding:11px 4px}.sd-vb b{font-size:13px}
-   .sd-bubble,.sd-bubble.up{position:relative;left:auto;bottom:auto;transform:none;margin:20px auto 30px;width:max-content;max-width:84%}}
+  /* the judge and the choices each get their own space */
+  .sd-split{flex-direction:row;background:#140d06}
+  .sd-pic{position:relative;flex:1 1 50%;background-size:cover;background-position:center 60%}
+  .sd-split .sd-panel{flex:1 1 50%;width:auto;max-height:none;margin:0;padding:18px 16px}
+  .sd-split .sd-vb small{display:block}
+  .sd-split .sd-bubble,.sd-split .sd-bubble.up{top:18px;bottom:auto;width:max-content;max-width:86%}
+  .sd-split .sd-bubble:before,.sd-split .sd-bubble.up:before{top:auto;bottom:-20px;border:9px solid transparent;border-top-color:#6b4f1e;border-bottom:0}
+  .sd-split .sd-bubble:after,.sd-split .sd-bubble.up:after{top:auto;bottom:-13px;border:7px solid transparent;border-top-color:#f2d9a6;border-bottom:0}
+  @media(max-width:680px){.sd-split{flex-direction:column}.sd-pic{flex:none;height:min(62vw,300px)}.sd-split .sd-panel{flex:none;overflow:visible;padding:16px 12px 22px}
+   .sd-verd{gap:7px}.sd-vb{padding:11px 4px}.sd-vb b{font-size:13px}.sd-bubble{font-size:11.5px;padding:7px 12px}
+   .sd-split .sd-bubble,.sd-split .sd-bubble.up{top:auto;bottom:16px}
+   .sd-split .sd-bubble:before,.sd-split .sd-bubble.up:before{top:-20px;bottom:auto;border:9px solid transparent;border-bottom-color:#6b4f1e;border-top:0}
+   .sd-split .sd-bubble:after,.sd-split .sd-bubble.up:after{top:-13px;bottom:auto;border:7px solid transparent;border-bottom-color:#f2d9a6;border-top:0}}
   @keyframes sdbang{0%{opacity:0;transform:translateX(-50%) translateY(-22px) rotate(-32deg)}40%{opacity:1;transform:translateX(-50%) translateY(0) rotate(7deg)}100%{opacity:0;transform:translateX(-50%) translateY(0) rotate(0)}}
  `;document.head.appendChild(st)}
  const V={h:{ic:"dotg",l:"HIJAU",s:"Bebas dibantu AI"},k:{ic:"doty",l:"KUNING",s:"Boleh, sebutkan"},m:{ic:"dotr",l:"MERAH",s:"Jangan"}};
@@ -2237,8 +2247,11 @@ GAME["zona"]=it=>{
  function begin(){order=shuffle(CASES.map((_,n)=>n));i=0;score=0;view()}
  function view(){phase=0;const c=CASES[order[i]];hud({});
   B_().innerHTML=`<div class="gx sd"><div class="gx-hd"><span class="bk" style="background:rgba(232,201,138,.16);color:#e8c98a">SIDANG ZONA AI</span><b>${it.t}</b><span class="r">${i+1}/${order.length}</span></div>
-   <div class="sd-room" style="background-image:url('${COURT}')">
-    <div class="sd-scrim"></div>
+   <div class="sd-room sd-split">
+    <div class="sd-pic" style="background-image:url('${COURT}')">
+     <div class="sd-gavel" id="sdGav">${icn('gavel',30)}</div>
+     <div class="sd-bubble" id="sdBub">Timbang perkaranya… apa vonismu, Yang Mulia?</div>
+    </div>
     <div class="sd-panel" id="sdPanel"><div class="sd-stage">
      <div class="sd-tag">PERKARA ${i+1} DARI ${order.length}</div>
      <div class="sd-case"><p>${c.stem}</p></div>
@@ -2248,8 +2261,6 @@ GAME["zona"]=it=>{
       </div>
      </div>
     </div></div>
-    <div class="sd-gavel" id="sdGav">${icn('gavel',30)}</div>
-    <div class="sd-bubble" id="sdBub">Timbang perkaranya… apa vonismu, Yang Mulia?</div>
    </div></div>`}
  function scrollDown(){const p=document.getElementById("sdPanel");if(p)p.scrollTo({top:p.scrollHeight,behavior:"smooth"})}
  function verd(v){if(phase)return;phase=1;const c=CASES[order[i]],ok=v===c.v;if(ok)score++;
